@@ -41,13 +41,20 @@ def finish(fig, name):
 
 
 probe = DATA["probe_nmse"]
-methods = ["frozen_cls", "frozen_average", "single_token", "primary_only", "structured_concat"]
-labels = ["Frozen CLS", "Frozen avg.", "Single token", "Primary only", "Structured p+r"]
+methods = ["frozen_cls", "frozen_average", "single_token", "primary_only", "structured_task_token"]
+labels = ["Frozen CLS", "Frozen avg.", "Single token", "Primary only", "SDM task token"]
 colors = [GRAY, "#A7AFBD", ORANGE, TEAL, BLUE]
 fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.25), sharey=False)
 for ax, task, title in zip(axes, ["camera", "object"], ["Camera motion", "Object motion"]):
-    means = np.array([np.mean(probe[m][task]) for m in methods])
-    stds = np.array([np.std(probe[m][task], ddof=1) for m in methods])
+    series = []
+    for method in methods:
+        if method == "structured_task_token":
+            token = "structured_primary" if task == "camera" else "structured_residual"
+            series.append(np.array(probe[token][task]))
+        else:
+            series.append(np.array(probe[method][task]))
+    means = np.array([values.mean() for values in series])
+    stds = np.array([values.std(ddof=1) for values in series])
     bars = ax.bar(np.arange(len(methods)), means, yerr=stds, capsize=3,
                   color=colors, edgecolor="white", linewidth=0.8)
     ax.set_xticks(np.arange(len(methods)), labels, rotation=22, ha="right")
@@ -59,7 +66,7 @@ for ax, task, title in zip(axes, ["camera", "object"], ["Camera motion", "Object
     for bar, value in zip(bars, means):
         ax.text(bar.get_x() + bar.get_width() / 2, value + 0.025, f"{value:.3f}",
                 ha="center", va="bottom", fontsize=8.7, fontweight="bold")
-fig.suptitle("Structured tokens beat frozen descriptors but not the learned controls",
+fig.suptitle("Structured tokens beat frozen descriptors but do not dominate learned controls",
              fontsize=13, fontweight="bold", y=1.03)
 finish(fig, "headline_probes.png")
 
@@ -132,7 +139,17 @@ finish(fig, "anchor_sweep.png")
 
 
 for task in ("camera", "object"):
-    print(task, {m: round(float(np.mean(probe[m][task])), 4) for m in methods})
+    task_summary = {
+        method: round(float(values.mean()), 4)
+        for method, values in zip(methods, [
+            np.array(probe["frozen_cls"][task]),
+            np.array(probe["frozen_average"][task]),
+            np.array(probe["single_token"][task]),
+            np.array(probe["primary_only"][task]),
+            np.array(probe["structured_primary" if task == "camera" else "structured_residual"][task]),
+        ])
+    }
+    print(task, task_summary)
 print("primary_minus_residual_camera", round(float(np.mean(
     np.array(probe["structured_primary"]["camera"]) -
     np.array(probe["structured_residual"]["camera"]))), 4))

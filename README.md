@@ -4,7 +4,7 @@
 
 This public repository reproduces the central representation claim from [*Self-Supervised Learning of Structured Dynamics from Videos* (arXiv:2607.21576)](https://arxiv.org/abs/2607.21576): sequential primary and residual motion tokens should separate camera motion from object motion better than frozen or unstructured descriptors.
 
-**Assessment: partially reproduced.** Across four fresh seeds, the concatenated structured tokens beat frozen DINOv2 summaries on held-out camera/object probes (**0.842/1.008 normalized MSE** versus **1.021–1.037/1.207–1.240**), but not the single-token control (**0.834/0.978**). The primary token carried more camera information on average, while residual object specialization was unresolved and the residual stage worsened combined-motion prediction in every seed.
+**Assessment: partially reproduced.** Across four fresh seeds, the paper's task-selected structured tokens—primary for camera, residual for object—beat frozen DINOv2 summaries on held-out camera/object probes (**0.838/0.964 normalized MSE** versus **1.021–1.037/1.207–1.240**), but did not consistently beat the single-token control (**0.834/0.978**). The primary token carried more camera information on average, while residual object specialization was unresolved and the residual stage worsened combined-motion prediction in every seed.
 
 The paper reports a **0.16** camera probe result for its structured model versus **0.96** average pooling and **1.16** class token; its token analysis reports **0.21 primary / 0.19 residual / 0.14 concatenated** object error. Our numbers are on a smaller normalized protocol and are not directly comparable in absolute scale.
 
@@ -44,10 +44,10 @@ Initial Kubernetes startup branches exposed shell dispatch, dependency, process-
 The formal entry point is:
 
 ```bash
-orx exp run --backend k8s --from main --name "SDM bounded reproduction" -- bash scripts/run.sh
+orx exp run 2835e848-dddc-4b5b-9a2e-98bbe6cd1300 --backend k8s
 ```
 
-The committed Kubernetes manifest requests four GPUs. `scripts/run.sh` installs pinned dependencies, launches four ranks, generates the fixed corpus, caches frozen features once, trains one matched model per rank, and prints a nonempty `FINAL_RESULT_JSON` record to the terminal log.
+This reruns the published seed-0 experiment; its fixed inner command is `bash scripts/run.sh`. The committed Kubernetes manifest requests four GPUs. The script installs pinned dependencies, launches four ranks, generates the fixed corpus, caches frozen features once, trains one matched model per rank, and prints a nonempty `FINAL_RESULT_JSON` record to the terminal log.
 
 To inspect the already-produced evidence locally:
 

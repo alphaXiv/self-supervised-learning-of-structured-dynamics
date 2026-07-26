@@ -62,9 +62,9 @@ def _(np):
             "camera": np.array([0.8480619112, 0.8353585374, 0.8639984526, 0.8287320939]),
             "object": np.array([0.9380972134, 0.9556568045, 0.9801151960, 0.9490481334]),
         },
-        "Structured p+r": {
-            "camera": np.array([0.8513989538, 0.8472017430, 0.8208138137, 0.8479003504]),
-            "object": np.array([0.9876697172, 0.9854733074, 0.9773219019, 1.0801463487]),
+        "SDM task token": {
+            "camera": np.array([0.8352540347, 0.8560002855, 0.8109087520, 0.8512156181]),
+            "object": np.array([0.9575791722, 0.9509719128, 0.9437060621, 1.0028814102]),
         },
     }
     primary_camera = np.array([0.8352540347, 0.8560002855, 0.8109087520, 0.8512156181])
@@ -121,7 +121,7 @@ def _(np, plt, probe):
         headline_axis.grid(axis="y", alpha=0.25)
         headline_axis.set_ylim(0.72, 1.31)
     headline_figure.suptitle(
-        "Structured tokens beat frozen descriptors but not the learned controls",
+        "Structured tokens beat frozen descriptors but do not dominate learned controls",
         fontweight="bold",
     )
     headline_figure.tight_layout()
@@ -132,10 +132,12 @@ def _(np, plt, probe):
 @app.cell
 def _(mo):
     mo.md(r"""
-    The concatenated structured tokens reached **0.842 camera / 1.008 object**
-    normalized probe error. That is a large improvement over the frozen
+    Following the paper's task-selected convention, the primary camera token
+    and residual object token reached **0.838 camera / 0.964 object** normalized
+    probe error. That is a large improvement over the frozen
     class token (**1.037 / 1.207**) and frozen average (**1.021 / 1.240**),
-    but the single learned token reached **0.834 / 0.978**. Error bars are
+    but does not consistently beat the single learned token (**0.834 / 0.978**).
+    Error bars are
     standard deviations over four training seeds; frozen controls are
     deterministic for this fixed feature cache.
 

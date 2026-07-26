@@ -8,7 +8,7 @@ Videos mix motion caused by the camera with motion caused by objects, even thoug
 
 ![Mean held-out camera- and object-motion probe errors for frozen and learned descriptors.](images/headline_probes.png)
 
-Lower bars are better. The concatenated structured tokens reduced normalized probe error from 1.021–1.037 to 0.842 for camera motion and from 1.207–1.240 to 1.008 for object motion. However, the learned controls were as good or better: the single token reached 0.834/0.978, and the primary-only model reached 0.844/0.956.
+Lower bars are better. Following the paper's task-selected convention—primary for camera and residual for object—the structured model reduced normalized probe error from 1.021–1.037 to 0.838 for camera motion and from 1.207–1.240 to 0.964 for object motion. It did not dominate the learned controls: the single token reached 0.834/0.978, and the primary-only model reached 0.844/0.956.
 
 [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/alphaXiv/self-supervised-learning-of-structured-dynamics/blob/main/notebooks/reproduction.py)
 
@@ -20,7 +20,7 @@ The paper reports a camera-motion probe error of **0.16** for its structured dyn
 
 | Claim | Fresh observation (mean over 4 seeds) | Assessment |
 |---|---:|---|
-| Structured beats frozen and single-token descriptors | Camera: structured 0.842, frozen 1.021/1.037, single 0.834. Object: structured 1.008, frozen 1.207/1.240, single 0.978. | **Partially aligned:** clear gain over frozen controls, no gain over the learned control. |
+| Structured beats frozen and single-token descriptors | Camera: structured primary 0.838, frozen 1.021/1.037, single 0.834. Object: structured residual 0.964, frozen 1.207/1.240, single 0.978. | **Partially aligned:** clear gain over frozen controls, but no consistent gain over the learned control. |
 | Primary carries camera; residual adds object information | Primary minus residual error: −0.016 camera, −0.001 object. | **Partially aligned:** camera tendency appears; object specialization is unresolved. |
 | Removing the residual stage degrades mixed-motion prediction | Primary + residual 1.149 versus primary-only 1.121 normalized prediction error. | **Divergent under this setup:** residual worsened all four seeds. |
 
