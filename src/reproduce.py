@@ -458,7 +458,9 @@ def main():
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
     cfg = json.loads(Path(args.config).read_text())
-    dist.init_process_group("nccl")
+    local_rank = int(os.environ["LOCAL_RANK"])
+    torch.cuda.set_device(local_rank)
+    dist.init_process_group("nccl", device_id=torch.device(f"cuda:{local_rank}"))
     rank, world = dist.get_rank(), dist.get_world_size()
     assert world == 4, f"expected four GPUs/ranks, got {world}"
     work = Path("/tmp/orx-sdm")
