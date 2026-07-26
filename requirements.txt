@@ -1,0 +1,14 @@
+absl-py==2.1.0
+bidict==0.23.1
+etils==1.12.2
+imageio==2.37.0
+munch==4.0.0
+numpy==1.26.4
+pandas==2.2.3
+pillow==11.1.0
+pybullet==3.2.7
+pypng==0.20220715.0
+pyquaternion==0.9.9
+scipy==1.15.2
+traitlets==5.14.3
+trimesh==4.6.4
