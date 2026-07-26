@@ -10,5 +10,6 @@ pybullet==3.2.7
 pypng==0.20220715.0
 pyquaternion==0.9.9
 scipy==1.15.2
+singledispatchmethod==1.0
 traitlets==5.14.3
 trimesh==4.6.4

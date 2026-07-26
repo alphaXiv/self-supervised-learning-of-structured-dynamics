@@ -9,6 +9,7 @@ four matched motion models concurrently on four GPUs.
 from __future__ import annotations
 
 import argparse
+import importlib.machinery
 import json
 import math
 import os
@@ -50,7 +51,10 @@ def tensorflow_stub() -> None:
         glob=lambda p: __import__("glob").glob(p),
         copy=lambda a, b, overwrite=False: __import__("shutil").copyfile(a, b),
     )
-    sys.modules.setdefault("tensorflow", types.SimpleNamespace(io=types.SimpleNamespace(gfile=gfile)))
+    tensorflow = types.ModuleType("tensorflow")
+    tensorflow.__spec__ = importlib.machinery.ModuleSpec("tensorflow", loader=None)
+    tensorflow.io = types.SimpleNamespace(gfile=gfile)
+    sys.modules.setdefault("tensorflow", tensorflow)
 
 
 def look_at_rotation(camera: np.ndarray, target: np.ndarray) -> np.ndarray:
@@ -400,7 +404,7 @@ def train_method(method: str, features: dict, cfg: dict, rank: int):
     dataset = TensorDataset(features["patch"][train_idx], features["condition"][train_idx])
     generator = torch.Generator().manual_seed(cfg["train_seed"] + 1009 * rank)
     loader = DataLoader(dataset, cfg["batch_size"], shuffle=True, generator=generator,
-                        num_workers=2, pin_memory=True, drop_last=False)
+                        num_workers=0, pin_memory=False, drop_last=False)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"],
                                   weight_decay=cfg["weight_decay"])
     scaler = torch.amp.GradScaler("cuda")
@@ -458,7 +462,9 @@ def main():
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
     cfg = json.loads(Path(args.config).read_text())
-    dist.init_process_group("nccl")
+    local_rank = int(os.environ["LOCAL_RANK"])
+    torch.cuda.set_device(local_rank)
+    dist.init_process_group("gloo")
     rank, world = dist.get_rank(), dist.get_world_size()
     assert world == 4, f"expected four GPUs/ranks, got {world}"
     work = Path("/tmp/orx-sdm")
