@@ -289,7 +289,7 @@ def _(mo):
     validation-selected ridge probe.
 
     Formal evidence came from Kubernetes on NVIDIA RTX PRO 6000 Blackwell
-    GPUs: four concurrent 4-GPU jobs, **16 GPUs peak**, and **0.42 hours**
+    GPUs: four concurrent 4-GPU jobs, **16 GPUs peak**, and **0.337593 hours**
     actual campaign wall time. Substitutions include a deterministic
     lightweight rasterizer, 840 rather than roughly 180,000 clips, 112
     rather than 224 pixels, final-layer rather than intermediate DINO

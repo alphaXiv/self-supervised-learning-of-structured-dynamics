@@ -11,7 +11,7 @@
     "backend": "Kubernetes",
     "gpu_model": "NVIDIA RTX PRO 6000 Blackwell",
     "peak_concurrent_gpu_count": 16,
-    "campaign_wall_hours": 0.42
+    "campaign_wall_hours": 0.337593
   },
   "seeds": [0, 1, 2, 3],
   "probe_nmse": {

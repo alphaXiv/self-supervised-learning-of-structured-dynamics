@@ -19,7 +19,7 @@ The fixed corpus has 840 balanced camera-only, object-only, and combined-motion 
 
 This downscales the paper to five 112×112 frames, a lightweight deterministic rasterizer, width-128 decoders, and no real-video transfer; the paper used far more data, 224-pixel inputs, intermediate features, and undisclosed details for which no author code, ProbeMotion assets, or checkpoint were linked.
 
-All formal runs used **Kubernetes**, **NVIDIA RTX PRO 6000 Blackwell** GPUs, **16 GPUs peak** (four concurrent 4-GPU experiments), and **0.42 actual elapsed wall hours** for the fresh campaign.
+All formal runs used **Kubernetes**, **NVIDIA RTX PRO 6000 Blackwell** GPUs, **16 GPUs peak** (four concurrent 4-GPU experiments), and **0.337593 actual elapsed wall hours** for the fresh campaign.
 
 ## Experiment log
 
@@ -27,7 +27,7 @@ Every experiment below was submitted with `orx exp run --backend k8s`. The comma
 
 | Branch / experiment | Purpose or change | Exact run command | Assessment / outcome | Compute |
 |---|---|---|---|---|
-| `main` | Public report, notebook, and reusable implementation | Not run as an experiment (publication surface) | Presentation only | Kubernetes campaign summary: 16 GPUs peak, 0.42 h |
+| `main` | Public report, notebook, and reusable implementation | Not run as an experiment (publication surface) | Presentation only | Kubernetes campaign summary: 16 GPUs peak, 0.337593 h |
 | [`orx/training-runtime-fix`](https://github.com/alphaXiv/self-supervised-learning-of-structured-dynamics/tree/orx/training-runtime-fix) | Runtime-stable seed 0 and default anchor 0.5 | `bash scripts/run.sh` | Successful; formal base result | 4× RTX PRO 6000 Blackwell, 1m55s |
 | [`orx/runtime-stable-sdm-seed-1`](https://github.com/alphaXiv/self-supervised-learning-of-structured-dynamics/tree/orx/runtime-stable-sdm-seed-1) | Matched training seed 1 | `bash scripts/run.sh` | Successful replicate | 4× RTX PRO 6000 Blackwell, 1m55s |
 | [`orx/runtime-stable-sdm-seed-2`](https://github.com/alphaXiv/self-supervised-learning-of-structured-dynamics/tree/orx/runtime-stable-sdm-seed-2) | Matched training seed 2 | `bash scripts/run.sh` | Successful replicate | 4× RTX PRO 6000 Blackwell, 2m10s |

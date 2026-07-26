@@ -24,7 +24,7 @@ The paper reports a camera-motion probe error of **0.16** for its structured dyn
 | Primary carries camera; residual adds object information | Primary minus residual error: −0.016 camera, −0.001 object. | **Partially aligned:** camera tendency appears; object specialization is unresolved. |
 | Removing the residual stage degrades mixed-motion prediction | Primary + residual 1.149 versus primary-only 1.121 normalized prediction error. | **Divergent under this setup:** residual worsened all four seeds. |
 
-Each claim used Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs. The seed comparison used four concurrent 4-GPU jobs; the supervision sweep used the same 4-GPU shape and reached a peak of 16 concurrent GPUs. The complete fresh campaign took **0.42 wall hours**.
+Each claim used Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs. The seed comparison used four concurrent 4-GPU jobs; the supervision sweep used the same 4-GPU shape and reached a peak of 16 concurrent GPUs. The complete fresh campaign took **0.337593 wall hours**.
 
 ## Implementation
 
