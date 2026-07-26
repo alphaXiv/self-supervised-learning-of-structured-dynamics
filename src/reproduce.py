@@ -460,7 +460,7 @@ def main():
     cfg = json.loads(Path(args.config).read_text())
     local_rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(local_rank)
-    dist.init_process_group("nccl")
+    dist.init_process_group("gloo")
     rank, world = dist.get_rank(), dist.get_world_size()
     assert world == 4, f"expected four GPUs/ranks, got {world}"
     work = Path("/tmp/orx-sdm")
