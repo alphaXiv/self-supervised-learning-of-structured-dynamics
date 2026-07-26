@@ -1,6 +1,6 @@
 {
   "dataset_seed": 260721576,
-  "train_seed": 0,
+  "train_seed": 3,
   "train_samples": 480,
   "val_samples": 120,
   "test_samples": 240,
